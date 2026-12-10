@@ -1,0 +1,675 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>VECTOR — Бабикова Елена Валерьевна</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#101010;background:#f4f4f4;height:100dvh;display:flex;flex-direction:column}
+.delivery-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:#fff;border-bottom:1px solid #dedede;flex-wrap:wrap}
+.delivery-header strong,.delivery-header small{display:block}.delivery-header small{color:#626262;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{font:inherit;font-size:14px;padding:8px 14px;border:1px solid #ddd;border-radius:8px;background:#fff;cursor:pointer}nav button[aria-pressed=true]{background:#1245f5;color:#fff;border-color:#1245f5}button:focus-visible{outline:3px solid #1245f5;outline-offset:3px}
+iframe{width:100%;flex:1;min-height:0;border:0} [hidden]{display:none!important}
+article{overflow:auto;width:min(100%,1000px);margin:0 auto;padding:24px 32px;background:#fff;flex:1}article h2{font-size:24px;margin:0 0 12px}article h3{font-size:17px;margin:16px 0 6px}article p,article ul{margin:6px 0}article table{border-collapse:collapse;width:100%;font-size:14px}article td,article th{padding:7px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #ddd}article li+li{margin-top:4px}#decisions h2:not(:first-child){margin-top:24px}
+@media print{@page{size:A4;margin:12mm}body{height:auto;background:white;font-size:10pt;line-height:1.25}.delivery-header,iframe{display:none!important}article{width:100%;padding:0;overflow:visible}article h2{font-size:16pt}article h3{font-size:11pt;margin:8px 0 4px}article table{font-size:9pt}article td,article th{padding:4px}article p,article ul{margin:4px 0}}
+</style></head><body><header class="delivery-header"><div><strong>VECTOR / Тестовое задание</strong><small>Бабикова Елена Валерьевна · 10.12.2026 · 8 часов</small></div><nav aria-label="Материалы задания"><button aria-pressed="true" data-view="prototype">Прототип</button><button aria-pressed="false" data-view="spec">Спецификация</button><button aria-pressed="false" data-view="decisions">Проектные решения</button></nav></header><iframe id="prototype" title="Интерактивный прототип VECTOR" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ru&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow, noarchive&quot;&gt;&lt;title&gt;VECTOR — Conversational BI&lt;/title&gt;&lt;style&gt;:root{--color-chart-secondary:#b7c2d8;--color-primary:#1245f5;--color-primary-hover:#1036cf;--color-primary-active:#0b299f;--color-accent:#d5ff45;--color-conclusion-bg:#efffc2;--color-warning-bg:#fff2d6;--color-warning-text:#654500;--color-warning-border:#e6d3a6;--color-ink:#101010;--canvas:#f4f4f4;--surface:#fff;--ink:var(--color-ink);--accent:var(--color-primary);--soft:var(--color-accent);--line:#e7e7e7;--muted:#626262}
+body{color:var(--ink)}
+button{cursor:pointer;border:1px solid #dedede;background:white;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+aside button{text-align:left}
+.muted,footer{color:var(--muted)}
+.panel{background:white}
+.examples button{text-align:left}
+table{border-collapse:collapse}
+td,th{text-align:right;border-bottom:1px solid #eee}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted)}
+.error{color:#a12727}
+.start .examples button:after{content:'↗';color:var(--accent)}
+.start .examples button:hover{border-color:var(--accent)}
+.barrow .small{font-variant-numeric:tabular-nums}
+body{background:var(--canvas)}
+aside{border:0;background:var(--color-ink);color:#fff}
+aside .logo{color:#fff}
+aside button{color:#fff;border:0}
+aside button:hover,aside button[aria-current=page]{background:var(--color-accent)}
+aside p{color:#bcbcbc}
+.panel{border:0;box-shadow:none}
+button{border-color:#dedede}
+button:hover{background:#e8e8e8}
+.examples button{background:#fff;border:0}
+.examples button:first-child{background:var(--color-accent)}
+.examples button:hover{background:#e4e9ff}
+.query input{border:0;background:#fff}
+.metric{background:#e9eceb;border:0}
+.metrics .metric:first-child{background:var(--color-primary);color:white}
+.bar{background:var(--color-primary)}
+.bar.secondary{background:var(--color-chart-secondary)}
+.chatline{background:#f0f0f0}
+.warning{background:var(--color-warning-bg);color:var(--color-warning-text)}
+th{background:#f4f4f4}
+td,th{border-color:#eee}
+.workspace-context{color:var(--ink)}
+.demo-label{color:#626262;background:#e8e8e8}
+aside button{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.32)}
+aside button:hover,aside button[aria-current=page]{background:var(--color-accent);color:var(--color-ink);border-color:var(--color-accent)}
+aside button[data-action=&quot;start&quot;]{background:var(--color-accent);color:var(--color-ink);border-color:var(--color-accent)}
+aside button[data-action=&quot;start&quot;]:hover{background:#e5ff86;border-color:#e5ff86}
+aside button[data-action=&quot;start&quot;]:active{background:#bde62f;border-color:#bde62f}
+aside button[data-action=&quot;reports&quot;]{background:transparent;border:1px solid transparent;color:#fff}
+aside button[data-action=&quot;reports&quot;] .nav-chevron{margin-left:auto;opacity:.65}
+aside button[data-action=&quot;reports&quot;]:hover{background:var(--color-accent);color:var(--color-ink);border-color:var(--color-accent)}
+aside button[data-action=&quot;reports&quot;][aria-current=&quot;page&quot;]{background:#303030;color:#fff;border-color:transparent}
+aside button[data-action=&quot;reports&quot;][aria-current=&quot;page&quot;]:hover{background:var(--color-accent);color:var(--color-ink)}
+button.primary{background:var(--color-primary);border-color:var(--color-primary);color:#fff;transition:background-color 140ms ease,border-color 140ms ease}
+button.primary:hover:not(:disabled){background:var(--color-primary-hover);border-color:var(--color-primary-hover);color:#fff}
+button.primary:active:not(:disabled){background:var(--color-primary-active);border-color:var(--color-primary-active);color:#fff}
+button.primary:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+button.primary:disabled{background:#e2e5ed;border-color:#e2e5ed;color:#626875;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){
+button.primary{transition:none}
+}.query input{border:1px solid #b0b0b0;transition:border-color 140ms ease}
+.query input:hover{border-color:#777}
+.query input:focus{border-color:var(--color-primary);outline:2px solid var(--color-primary);outline-offset:1px}
+@media(prefers-reduced-motion:reduce){
+.query input{transition:none}
+}main{margin-left:var(--content-offset)}
+.panel&gt;h2:first-child{margin-top:0}
+
+
+
+
+.delivery-notes{background:white}
+.notice{border:1px solid transparent}
+.notice.success{background:#eaf5e9;color:#205d32;border-color:#badbc0}
+.notice.error{background:#fdebec;color:#9b211b;border-color:#efb9b6}
+.notice.info{background:#edf1ff;color:#203eaa;border-color:#c8d3ff}
+.notice.warning{background:var(--color-warning-bg);color:var(--color-warning-text);border-color:var(--color-warning-border)}
+
+.query input[aria-invalid=true]{border-color:#b42318}
+.query input[aria-invalid=true]:focus{outline-color:#b42318}
+.assistant-header{border-bottom:1px solid var(--line)}
+.assistant-avatar{background:var(--color-conclusion-bg);color:var(--color-ink)}
+.assistant-header small{color:var(--muted)}
+.assistant-thread{overscroll-behavior:contain}
+.message-label{color:var(--muted)}
+.user-message .message-label{text-align:right}
+.assistant-message{background:transparent}
+.assistant-conclusion{background:var(--color-conclusion-bg)}
+
+.assistant-composer{border-top:1px solid var(--line);background:white}
+.assistant-composer .query input{background:#f5f5f5}
+.data-quality{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+.data-quality summary{cursor:pointer}
+.assistant-message .assistant-warning{background:var(--color-warning-bg);color:var(--color-warning-text);border:1px solid var(--color-warning-border)}
+
+
+.kpi-context{color:var(--muted)}
+.metrics .metric small{white-space:nowrap}
+.next-step{border-top:1px solid #e5e5e5;margin-top:20px;padding-top:16px}
+.decision-option{background:#f3f3f3}
+.follow-button{text-align:left;color:#1645ed;margin-top:8px;white-space:normal}
+
+
+.company-filter summary{cursor:pointer;border:1px solid #ddd;background:white}
+.company-options{z-index:20;background:white;border:1px solid #ddd;box-shadow:0 8px 24px #0001}
+.company-options label{cursor:pointer}
+.company-options input{accent-color:var(--color-primary)}
+.company-options small{color:#795700}
+
+.table-context{color:var(--muted)}
+.data-quality summary{color:#795700}
+.data-quality summary span{margin-right:4px}
+.chart-legend i{background:var(--color-primary)}
+.chart-legend i.secondary{background:var(--color-chart-secondary)}
+&lt;/style&gt;&lt;style&gt;*{box-sizing:border-box}
+body{margin:0}
+aside{position:fixed}
+aside button{display:block;width:100%}
+.query{display:flex}
+.query input{flex:1;min-width:0}
+.examples button{display:block;width:100%}
+.layout{display:grid}
+.metrics{flex-wrap:wrap}
+.metric{flex:1}
+.metric strong{display:block}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center}
+table{width:100%}
+.scroll{overflow:auto}
+.report{display:flex;justify-content:space-between;align-items:center}
+@media(max-width:950px){aside{position:static;width:auto}
+aside button{display:inline-block;width:auto}
+main{margin:0;padding:var(--s-5)}
+.layout{grid-template-columns:1fr}}
+.logo{margin:0 var(--s-3) var(--s-12)}
+main{max-width:1800px}
+.start .examples{display:grid}
+.examples button{margin:0;padding:var(--s-5)}
+.chatline{padding:var(--s-4)}
+@media(max-width:950px){aside{width:auto}
+main{margin:0;padding:var(--s-6)}
+.layout,.start .examples{grid-template-columns:1fr}}
+.start .examples button{position:relative}
+.start .examples button:after{position:absolute}
+.layout&gt;section{min-width:0}
+.metrics{display:grid}
+.metric{min-width:0}
+.metric strong{overflow-wrap:anywhere}
+.barrow{display:grid;grid-template-columns:1fr auto;align-items:center}
+.barrow strong{grid-column:1/-1}
+.barrow .bar{min-width:2px}
+.report button{flex-shrink:0}
+aside p{padding:0 var(--s-3)}
+.start{max-width:1100px}
+.start h1{max-width:850px}
+.start .examples{grid-template-columns:repeat(3,minmax(0,1fr))}
+.examples button{min-height:140px;border-radius:22px}
+.layout{grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr)}
+.layout&gt;section.assistant-column{grid-column:2;grid-row:1}
+.layout&gt;section.analytics-column{grid-column:1;grid-row:1}
+.layout .panel{margin:0}
+.bar{height:16px}
+.chatline{border-radius:18px}
+@media(max-width:950px){aside{position:static;width:auto;margin:var(--s-2);border-radius:20px}
+aside .logo{margin:0 var(--s-2) var(--s-2)}
+main{margin:0;padding:var(--s-4)}
+.layout{grid-template-columns:1fr}
+.layout&gt;section.assistant-column,.layout&gt;section.analytics-column{grid-column:auto;grid-row:auto}
+.start .examples{grid-template-columns:1fr}}
+.workspace-context{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+aside button[data-action=&quot;reports&quot;]{display:flex;align-items:center;gap:var(--s-2)}
+:root{--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-12:48px;--r-control:12px;--r-inset:16px;--r-card:24px;--r-pill:999px;--r-chart:4px;--nav-width:176px;--content-offset:208px}
+aside{inset:var(--s-4) auto var(--s-4) var(--s-4);width:var(--nav-width);padding:var(--s-6) var(--s-3);border-radius:var(--r-card)}
+aside .logo{margin:0 var(--s-2) var(--s-12)}
+aside button{margin:var(--s-2) 0;padding:var(--s-3);border-radius:var(--r-control);min-height:44px}
+main{padding:var(--s-8) var(--s-8) var(--s-8) 0}
+h1{margin:0 0 var(--s-8)}
+h2{margin:var(--s-6) 0 var(--s-4)}
+h3{margin:var(--s-6) 0 var(--s-2)}
+p{margin:0 0 var(--s-4)}
+.panel{padding:var(--s-6);margin:var(--s-4) 0;border-radius:var(--r-card)}
+button{padding:var(--s-3) var(--s-4);border-radius:var(--r-control);min-height:44px}
+.start{margin:var(--s-12) auto}
+.start h1{margin:var(--s-4) 0 var(--s-8)}
+.start .examples{gap:var(--s-3)}
+.start .examples button{padding:var(--s-6) var(--s-12) var(--s-6) var(--s-6);border-radius:var(--r-card)}
+.start .examples button:after{right:var(--s-4);top:var(--s-4)}
+.query{gap:var(--s-2);margin:var(--s-6) 0;align-items:stretch}
+.query input{padding:var(--s-4);border-radius:var(--r-control);min-height:56px}
+.query .primary{padding:0 var(--s-4);border-radius:var(--r-control)}
+.layout{gap:var(--s-4)}
+.metric{padding:var(--s-5);border-radius:var(--r-inset)}
+.chatline{padding:var(--s-4);border-radius:var(--r-inset)}
+.warning{padding:var(--s-3);margin:var(--s-3) 0;border-radius:var(--r-control)}
+.toolbar{gap:var(--s-2)}
+.barrow{margin:var(--s-4) 0;column-gap:var(--s-3)}
+.bar{margin:var(--s-1) 0;border-radius:var(--r-chart)}
+td,th{padding:var(--s-3)}
+.report{padding:var(--s-6);margin:var(--s-3) 0;gap:var(--s-4);border-radius:var(--r-card)}
+.workspace-context{gap:var(--s-3)}
+.demo-label{padding:var(--s-1) var(--s-3);border-radius:var(--r-pill)}
+.delivery-header{padding:var(--s-3) var(--s-8) var(--s-3) 0}
+.delivery-notes{margin:var(--s-8) var(--s-8) var(--s-8) var(--content-offset);padding:var(--s-6);border-radius:var(--r-card)}
+@media(max-width:950px){aside{width:auto;margin:var(--s-2);padding:var(--s-4)}
+aside .logo{margin:0 var(--s-2) var(--s-2)}
+main{margin:0;padding:var(--s-4)}
+.start{margin:var(--s-8) auto}
+.delivery-header,.delivery-notes{margin:var(--s-4);padding:var(--s-4)}}
+.notice{padding:var(--s-4);margin:var(--s-3) 0;border-radius:var(--r-control)}
+.notice strong{display:block}
+.layout{align-items:start}
+.layout&gt;.assistant-column{position:sticky;top:var(--s-4)}
+.assistant-panel{display:flex;flex-direction:column;height:calc(100vh - 136px);min-height:440px;max-height:820px;padding:0;overflow:hidden}
+.assistant-header{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-4) var(--s-5)}
+.assistant-avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--r-control)}
+.assistant-header strong{display:block}
+.assistant-header small{display:block}
+.assistant-thread{flex:1;min-height:0;overflow:auto;padding:var(--s-5)}
+.user-message{margin:0 0 var(--s-5) auto;max-width:90%;width:fit-content}
+.message-label{display:block}
+.user-message .chatline{padding:var(--s-3) var(--s-4);border-radius:16px 16px 4px 16px}
+.assistant-message{padding:0}
+.assistant-conclusion{border-radius:var(--r-control);padding:var(--s-3) var(--s-4);margin:var(--s-3) 0}
+.assistant-conclusion strong{display:block}
+.assistant-conclusion p{margin:0!important}
+.assistant-message h3{margin:var(--s-4) 0 var(--s-1)}
+.assistant-message p{margin:0 0 var(--s-3)}
+.assistant-message .notice{padding:var(--s-2) var(--s-3);margin:var(--s-3) 0}
+.assistant-message button{min-height:40px}
+.assistant-composer{padding:var(--s-3) var(--s-4) var(--s-4)}
+.assistant-composer .query{margin:0;gap:var(--s-2)}
+.assistant-composer .query input{padding:var(--s-3);min-height:44px}
+.assistant-composer .query .primary{padding:0 var(--s-3);min-height:44px}
+.assistant-composer .notice{margin:var(--s-2) 0 0}
+.data-quality .notice{padding:var(--s-2) var(--s-3)}
+@media(max-width:950px){.layout&gt;.assistant-column{position:static}
+.assistant-panel{height:620px;max-height:80vh}}
+.assistant-message .assistant-warning{border-radius:var(--r-control);padding:var(--s-3) var(--s-3)}
+.assistant-warning ul{margin:var(--s-1) 0 0}
+.kpi-heading{margin:var(--s-6) 0 var(--s-1)}
+.kpi-context{margin:0}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--s-3);margin:var(--s-3) 0 var(--s-6);align-items:stretch}
+.metrics .metric{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-3);min-height:116px;padding:var(--s-4)}
+.metrics .metric strong{margin:0;overflow-wrap:normal}
+.next-step h3,.follow-answer h3{margin:0 0 var(--s-2)}
+.decision-option{border-radius:var(--r-control);padding:var(--s-3);margin:var(--s-3) 0}
+.decision-option p{margin:var(--s-1) 0 0}
+.follow-button{display:block;width:100%}
+.company-filter{position:relative;display:inline-block}
+.company-filter summary{border-radius:var(--r-control);padding:var(--s-3) var(--s-4)}
+.company-options{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;border-radius:var(--r-control);padding:var(--s-3)}
+.company-options label{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-2) 0;flex-wrap:wrap}
+.company-options input{width:16px;height:16px}
+.analysis-toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);flex-wrap:wrap}
+.analysis-filters,.analysis-actions{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}
+.table-context{margin:var(--s-2) 0 var(--s-3)}
+.chart-legend{display:flex;gap:var(--s-4);flex-wrap:wrap;margin:var(--s-2) 0 var(--s-4)}
+.chart-legend span{display:flex;align-items:center;gap:var(--s-1)}
+.chart-legend i{width:12px;height:12px;border-radius:3px}
+/* Semantic layout and component rhythm */
+:root{--page-gutter:var(--s-4);--panel-padding:var(--s-6);--chat-padding:var(--s-5);--layout-gap:var(--s-4);--content-offset:calc(var(--nav-width) + 2 * var(--page-gutter))}
+main{padding:var(--s-8) var(--page-gutter) var(--s-8) 0;max-width:none;min-width:0}
+.layout{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--layout-gap)}
+.layout&gt;section.assistant-column{grid-column:8 / -1;grid-row:1}
+.layout&gt;section.analytics-column{grid-column:1 / 8;grid-row:1}
+.panel{padding:var(--panel-padding)}
+.assistant-panel{padding:0}
+.assistant-header,.assistant-thread,.assistant-composer{padding:var(--chat-padding)}
+.user-message{margin-bottom:var(--s-6)}
+.message-label,.assistant-conclusion strong{margin-bottom:var(--s-2)}
+.assistant-message .notice,.assistant-conclusion{padding:var(--s-4);margin:var(--s-3) 0}
+.assistant-message .assistant-warning{padding:var(--s-3);margin:var(--s-3) 0}
+.assistant-conclusion{margin:var(--s-4) 0}
+.assistant-message h3{margin:var(--s-6) 0 var(--s-2)}
+.assistant-message p{margin-bottom:var(--s-3)}
+.assistant-warning ul{margin-top:var(--s-2);padding-left:var(--s-4)}
+.kpi-heading{margin:var(--s-6) 0 var(--s-2)}
+.next-step{margin-top:var(--s-4);padding-top:var(--s-4)}
+.company-options{top:calc(100% + var(--s-2));max-width:calc(100vw - 32px)}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.metrics .metric strong{overflow-wrap:anywhere}
+.start .examples{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
+.start .examples button{height:auto;min-width:0}
+@media(min-width:951px) and (max-width:1359px){
+.layout{grid-template-columns:minmax(0,1fr) minmax(360px,.75fr)}
+.layout&gt;section.assistant-column{grid-column:2;grid-row:1}
+.layout&gt;section.analytics-column{grid-column:1;grid-row:1}
+.start .examples{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1100px){
+.layout{grid-template-columns:repeat(8,minmax(0,1fr))}
+.layout&gt;section.assistant-column,.layout&gt;section.analytics-column{grid-column:1 / -1;grid-row:auto}
+.layout&gt;.assistant-column{position:static}
+.assistant-panel{height:620px;max-height:80vh}
+.start .examples{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:950px){main{margin:0;padding:var(--page-gutter)}}
+@media(max-width:640px){
+:root{--panel-padding:var(--s-4);--chat-padding:var(--s-4)}
+.layout{grid-template-columns:repeat(4,minmax(0,1fr))}
+.start .examples,.metrics{grid-template-columns:minmax(0,1fr)}
+.query{flex-wrap:wrap}
+.query input{min-width:0;flex-basis:160px}
+.analysis-actions{margin-left:0}
+.report{flex-wrap:wrap}
+}
+.assistant-warning summary,.assistant-limitations summary{cursor:pointer}
+.assistant-limitations{margin-top:var(--s-4)}
+.assistant-limitations p{margin:var(--s-2) 0 0}
+.assistant-warning[open] summary{margin-bottom:var(--s-2)}
+.standard-report{margin-bottom:var(--s-4)}
+.standard-report summary{cursor:pointer}
+.standard-report .scroll{margin:var(--s-4) 0}
+
+.workspace-context{margin-bottom:var(--s-6)}
+.toolbar{margin-bottom:var(--s-4)}
+footer{margin-top:var(--s-8)}
+.delivery-header{margin-left:var(--content-offset)}
+.notice strong{margin-bottom:var(--s-1)}
+.assistant-warning li+li{margin-top:var(--s-2)}
+.follow-turn{margin-top:var(--s-5)}
+.follow-answer{margin-top:var(--s-2)}
+.analysis-actions{margin-left:auto}
+@media(max-width:640px){.analysis-actions{margin-left:0}}
+
+/* Page heading and related company cards */
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;margin-bottom:var(--s-8)}
+.page-heading h1{margin:0}
+.counterparty-links{display:grid;gap:var(--s-3)}
+.counterparty-card{display:grid;gap:var(--s-2)}
+
+.assistant-evidence{margin-top:var(--s-4)}
+&lt;/style&gt;&lt;style&gt;/* VECTOR typography — single source of truth. All sizes are semantic roles. */
+:root {
+  --font-family: Arial, Helvetica, sans-serif;
+  --text-caption: .75rem;
+  --text-control: .875rem;
+  --text-body: 1rem;
+  --text-card-title: 1.25rem;
+  --text-section: 1.5rem;
+  --text-kpi: 2.5rem;
+  --text-title: 3rem;
+  --text-display: 4rem;
+  --leading-caption: 1.333333;
+  --leading-control: 1.428571;
+  --leading-body: 1.5;
+  --leading-card-title: 1.4;
+  --leading-section: 1.333333;
+  --leading-kpi: 1.2;
+  --leading-title: 1.166667;
+  --leading-display: 1.0625;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --tracking-normal: 0;
+  --tracking-heading: -.035em;
+  --tracking-display: -.045em;
+}
+body {
+  font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-family);
+  letter-spacing: var(--tracking-normal);
+}
+button, input, select, textarea { font: inherit; letter-spacing: inherit; }
+strong, b, th { font-weight: var(--weight-bold); }
+h1 {
+  font-size: var(--text-title); line-height: var(--leading-title);
+  font-weight: var(--weight-regular); letter-spacing: var(--tracking-heading);
+}
+.start h1 {
+  font-size: var(--text-display); line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+h2, .kpi-heading {
+  font-size: var(--text-section); line-height: var(--leading-section);
+  font-weight: var(--weight-regular); letter-spacing: var(--tracking-heading);
+}
+h3, .assistant-message h3, .assistant-header strong {
+  font-size: var(--text-body); line-height: var(--leading-body);
+  font-weight: var(--weight-bold);
+}
+aside .logo, .logo {
+  font-size: var(--text-kpi); line-height: var(--leading-kpi);
+  font-weight: var(--weight-bold); letter-spacing: var(--tracking-display);
+}
+button, aside button, .toolbar button, .assistant-message button,
+.company-filter summary, .company-options label, table, .chart-legend,
+.barrow, .metrics .metric &gt; span, .metrics .metric small,
+.data-quality summary, .delivery-header {
+  font-size: var(--text-control); line-height: var(--leading-control);
+}
+aside button[data-action=&quot;start&quot;], .data-quality summary {
+  font-weight: var(--weight-bold);
+}
+.query input, .assistant-composer .query input,
+.chatline, .user-message .chatline, .assistant-message,
+.notice, .assistant-message .notice, .data-quality .notice, .warning {
+  font-size: var(--text-body); line-height: var(--leading-body);
+  font-weight: var(--weight-regular); letter-spacing: var(--tracking-normal);
+}
+/* Entry-point cards are navigation titles, not ordinary controls. */
+.start .examples button {
+  font-size: var(--text-card-title);
+  line-height: var(--leading-card-title);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-heading);
+}
+.start .examples button:after { font-size: var(--text-section); }
+.assistant-header small, .message-label, .small, .kpi-context,
+.table-context, .company-options small, .demo-label, footer {
+  font-size: var(--text-caption); line-height: var(--leading-caption);
+}
+.metric strong, .metrics .metric strong {
+  font-size: var(--text-kpi); line-height: var(--leading-kpi);
+  font-weight: var(--weight-regular); letter-spacing: var(--tracking-heading);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.metrics .metric small { font-weight: var(--weight-regular); letter-spacing: var(--tracking-normal); }
+table, .barrow { font-variant-numeric: tabular-nums; }
+@media (max-width: 950px) {
+  .start h1 { font-size: var(--text-title); line-height: var(--leading-title); }
+  h1 { font-size: var(--text-kpi); line-height: var(--leading-kpi); }
+}
+@media (max-width: 480px) {
+  .start h1 { font-size: var(--text-kpi); line-height: var(--leading-kpi); }
+  h1 { font-size: var(--text-section); line-height: var(--leading-section); }
+}
+
+.counterparty-card strong{font-size:var(--text-card-title);line-height:var(--leading-card-title);letter-spacing:var(--tracking-normal)}
+&lt;/style&gt;&lt;div id=&quot;app&quot;&gt;&lt;/div&gt;&lt;script&gt;// Module: data
+const companies = [
+  ['Пром',820,860,845,140,155,70,112,112,0],
+  ['Торг',610,825,590,95,330,60,74,41,1.9],
+  ['Логистик',230,245,238,40,47,25,27,27,0],
+  ['Сервис',85,88,86,12,14,8,9,9,0],
+  ['Строй',390,405,330,120,195,42,46,30,0.8],
+  ['Агро',160,115,110,30,35,21,14,14,0]
+].map(([id,revenueQ2,revenueQ3,receiptsQ3,receivablesQ2,receivablesQ3,taxQ2,taxQ3,paidOnTime,penalties])=&gt;Object.freeze({id,name:'Вектор-'+id,revenueQ2,revenueQ3,receiptsQ3,receivablesQ2,receivablesQ3,taxQ2,taxQ3,paidOnTime,penalties,partial:id==='Агро',staleDays:id==='Логистик'?12:null,plannedDeferredTax:id==='Пром'?38:0}));
+const counterparties = [{name:'ООО «Меридиан»',links:[{id:'Торг',receivablesShare:0.65,previousTermsDays:30,termsDays:90},{id:'Строй',relationship:'Основной заказчик',receivablesShare:null}]}];
+
+// Module: model
+const round=n=&gt;Math.round((n+Number.EPSILON)*100)/100;
+const sum=(rows,key)=&gt;round(rows.reduce((a,r)=&gt;a+r[key],0));
+const change=(a,b)=&gt;a===0?null:round((b-a)/a*100);
+function analyze(question,{comparable=false,ids=null,adjusted=false}={}){
+ const rows=companies.filter(r=&gt;(!ids||ids.includes(r.id))&amp;&amp;(!comparable||!r.partial));
+ if(!rows.length) throw new Error('Нет данных для выбранного фильтра');
+ const warnings=rows.flatMap(r=&gt;[...(r.partial?['Вектор-Агро: отсутствуют данные за сентябрь. Итоги III квартала неполные.']:[]),...(r.staleDays?[r.name+': данные обновлены '+r.staleDays+' дн. назад. Последние операции могут быть не учтены.']:[])]);
+ const totals=Object.fromEntries(['revenueQ2','revenueQ3','receiptsQ3','receivablesQ2','receivablesQ3','taxQ2','taxQ3','paidOnTime','penalties'].map(k=&gt;[k,sum(rows,k)]));
+ const detail=rows.map(r=&gt;({...r,revenueChange:change(r.revenueQ2,r.revenueQ3),cashGap:r.revenueQ3-r.receiptsQ3,receivablesGrowth:r.receivablesQ3-r.receivablesQ2,lateTax:r.taxQ3-r.paidOnTime,taxGrowth:r.taxQ3-r.taxQ2,taxGrowthPct:change(r.taxQ2,r.taxQ3),taxRateQ2:round(r.taxQ2/r.revenueQ2*100),taxRateQ3:round(r.taxQ3/r.revenueQ3*100),taxRateDelta:round((r.taxQ3/r.revenueQ3-r.taxQ2/r.revenueQ2)*100),adjustedTaxGrowth:r.taxQ3-r.plannedDeferredTax-r.taxQ2,adjustedTaxRateQ3:round((r.taxQ3-r.plannedDeferredTax)/r.revenueQ3*100),adjustedTaxRateDelta:round(((r.taxQ3-r.plannedDeferredTax)/r.revenueQ3-r.taxQ2/r.revenueQ2)*100)}));
+ const base={question,rows:detail,totals,warnings,source:'ТЗ, стр. 3',comparable,ids,adjusted:adjusted&amp;&amp;rows.some(x=&gt;x.plannedDeferredTax)};
+ switch(question){
+ case 1:return {...base,metrics:{revenueGrowth:change(totals.revenueQ2,totals.revenueQ3),cashGap:totals.revenueQ3-totals.receiptsQ3,receivablesGrowth:totals.receivablesQ3-totals.receivablesQ2,lateTax:totals.taxQ3-totals.paidOnTime},formula:'Выручка − поступления; Дебиторская задолженность на конец − на начало периода; налоги − уплачено в срок',limitation:'Данные указывают на разрыв между выручкой и поступлениями, но без остатков денежных средств, расходов и сроков платежей причинность не доказана.'};
+ case 2:{const eligible=detail.filter(r=&gt;!r.partial);return {...base,metrics:{absolute:[...eligible].sort((a,b)=&gt;b.taxGrowth-a.taxGrowth),relative:[...eligible].sort((a,b)=&gt;b.taxGrowthPct-a.taxGrowthPct),rate:[...eligible].sort((a,b)=&gt;b.taxRateDelta-a.taxRateDelta),adjusted:[...eligible].sort((a,b)=&gt;b.adjustedTaxRateDelta-a.adjustedTaxRateDelta)},formula:'Налоги / выручка × 100%; изменение в п.п.; отдельно абсолютный прирост и прирост без отсрочки',limitation:(detail.some(x=&gt;x.partial)?'Агро не участвует в рейтинге: квартал неполный. ':'')+(detail.some(x=&gt;x.plannedDeferredTax)?'Корректировка учитывает только известный разовый платёж. ':'')+'Причины изменения налоговой нагрузки требуют детализации налогов.'};}
+ case 3:{const full=detail.filter(x=&gt;!x.partial),a=sum(full,'revenueQ2'),b=sum(full,'revenueQ3');return {...base,metrics:{difference:full.length?b-a:null,growth:full.length?change(a,b):null,comparableQ2:full.length?a:null,comparableQ3:full.length?b:null},formula:'(Выручка III / выручка II − 1) × 100%',limitation:detail.some(x=&gt;x.partial)?'Итог полного квартала по выбранным компаниям неизвестен.':'Сопоставимость по полноте не подтверждает причины изменения выручки.'};}
+ case 4:return {...base,metrics:{penalties:totals.penalties,lateTax:totals.taxQ3-totals.paidOnTime},formula:'Сумма пеней; налоги − уплачено в срок',limitation:'Точная причина и расчёт пеней требуют дат и ставок; просрочка и рост дебиторской задолженности являются наблюдаемыми факторами, не доказанной причинностью.'};
+ case 5:return {...base,metrics:{counterparties:counterparties.map(c=&gt;({...c,links:c.links.filter(l=&gt;rows.some(r=&gt;r.id===l.id)).map(l=&gt;({...l,receivables:l.receivablesShare===null?null:round(rows.find(r=&gt;r.id===l.id).receivablesQ3*l.receivablesShare)}))})).filter(c=&gt;c.links.length&gt;1)},formula:'Дебиторская задолженность × доля контрагента; общие контрагенты по известным связям',limitation:'Размер задолженности перед Вектор-Строй и полный список общих контрагентов неизвестны.'};
+ default:throw new Error('Неподдерживаемый вопрос');
+ }
+}
+
+// Module: intents
+const questions=['Почему не хватило средств на уплату налогов, хотя выручка выросла?','Какая компания больше всех нарастила налоговую нагрузку?','Сравни выручку группы за II и III кварталы','Сколько пеней заплатила группа и из-за чего?','Есть ли контрагенты, от которых зависят сразу несколько компаний?'];
+// Closed-domain intent routing: reject ambiguous or unsupported requests.
+const normalizeQuestion=x=&gt;x.toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function matchQuestion(input){
+ const t=normalizeQuestion(input), exact=questions.findIndex(x=&gt;normalizeQuestion(x)===t)+1;
+ if(exact)return exact;
+ // Reject periods outside the available dataset before routing an intent.
+ const tokens=t.split(' ');
+ const unsupportedPeriod=tokens.some((token,i)=&gt;{
+  if(!['i','iv','1','4','первый','первом','первого','четвертый','четвертом','четвертого'].includes(token))return false;
+  return tokens.slice(i+1,i+5).some(word=&gt;word.startsWith('квартал')||word==='кв');
+ });
+ if(unsupportedPeriod)return 0;
+ if(/\b(?:202[0-9]|203[0-9])\b|прогноз|следующ|будущ|первый квартал|четверт[а-я]* квартал|январ|октябр|ноябр|декабр/.test(t))return 0;
+ const matches=[
+ /налог/.test(t)&amp;&amp;/не хват|нехват|дефицит|кассов|ликвидност|не смог|не успел|не уплат|не заплат/.test(t)&amp;&amp;!/пен[ияей]/.test(t),
+ /налогов[а-я]* нагруз|налогов[а-я]* брем/.test(t)&amp;&amp;/рост|вырос|нараст|увелич|измен|больше|максим|лидер/.test(t),
+ /выручк/.test(t)&amp;&amp;/сравн|динамик|измен|рост|вырос/.test(t)&amp;&amp;!/налог/.test(t),
+ /пен[ияей]/.test(t)&amp;&amp;/сколько|сумм|размер|причин|почему|из за|заплат|начисл|уплат/.test(t),
+ /контрагент|меридиан|заказчик/.test(t)&amp;&amp;/общ|нескольк|завис|сразу|двух|риск/.test(t)
+ ];
+ const ids=matches.flatMap((v,i)=&gt;v?[i+1]:[]);
+ return ids.length===1?ids[0]:0;
+}
+
+// Module: format
+const esc=x=&gt;String(x??'—').replace(/[&amp;&lt;&gt;&quot;']/g,c=&gt;({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','&quot;':'&amp;quot;',&quot;'&quot;:'&amp;#39;'}[c]));
+const fmt=x=&gt;typeof x==='number'?x.toLocaleString('ru-RU',{maximumFractionDigits:2}):esc(x);
+
+// Module: narrative
+function taxLeader(rows,adjusted=false){
+ const a=rows[0],key=adjusted?'adjustedTaxRateDelta':'taxRateDelta';
+ if(!a)return 'Нет данных за сопоставимые кварталы.';
+ if(a[key]&lt;=0)return 'Рост налоговой нагрузки не выявлен. Максимальное изменение: '+fmt(a[key])+' п. п.';
+ const names=rows.filter(x=&gt;x[key]===a[key]).map(x=&gt;x.name).join(', ');
+ return rows.filter(x=&gt;x[key]===a[key]).map(x=&gt;x.name+' — '+fmt(x.taxRateQ2)+'% → '+fmt(adjusted?x.adjustedTaxRateQ3:x.taxRateQ3)+'% (+'+fmt(x[key])+' п. п.)').join('; ')+'.';
+}
+function summary(r){return narrative(r).summary}
+function narrative(r){
+ const m=r.metrics, rows=r.rows, full=rows.filter(x=&gt;!x.partial), partial=full.length!==rows.length;
+ const money=n=&gt;fmt(n)+' млн ₽', rank=(key,list=rows)=&gt;[...list].sort((a,b)=&gt;b[key]-a[key]), names=list=&gt;list.map(x=&gt;x.name).join(', ');
+ const top=(key,list=rows)=&gt;{const sorted=rank(key,list);return sorted.filter(x=&gt;x[key]===sorted[0]?.[key])};
+
+ let summary,check,action,q,answer,limitation=r.limitation;
+ switch(r.question){
+ case 1:{
+ const leaders=top('cashGap'), a=leaders[0], late=rows.filter(x=&gt;x.lateTax&gt;0);
+ const t=rows.find(x=&gt;x.id==='Торг'), link=counterparties[0].links[0];
+ summary='Налоги, не уплаченные в срок: '+money(m.lateTax)+'. Разница между выручкой и поступлениями — '+money(m.cashGap)+'. '+(a.cashGap&gt;0?names(leaders)+' — наибольшая разница ('+money(a.cashGap)+'). ':'')+(t&amp;&amp;t.lateTax&gt;0?'У Вектор-Торг дебиторская задолженность выросла на '+money(t.receivablesGrowth)+', а отсрочка «Меридиана» — с '+link.previousTermsDays+' до '+link.termsDays+' дней. ':'')+'Фактический дефицит средств и его причины не подтверждены.';
+ limitation='Нельзя установить фактический дефицит денежных средств и причины нарушения сроков уплаты налогов без данных об остатках денежных средств, расходах и сроках платежей.';
+ check='Проверить остатки денежных средств, ожидаемые поступления, сроки погашения дебиторской задолженности и платёжный календарь.';
+ action='При подтверждении дефицита денежных средств скорректировать платёжный календарь и определить приоритеты взыскания задолженности.';
+ q='Какая компания формирует наибольшую разницу между выручкой и поступлениями?';
+ answer=names(leaders)+' — '+money(a.cashGap)+(leaders.length===1&amp;&amp;m.cashGap&gt;0?' ('+fmt(round(a.cashGap/m.cashGap*100))+'% разницы в выбранных компаниях)':'')+'. '+leaders.map(x=&gt;x.name+': налоги, не уплаченные в срок — '+money(x.lateTax)).join('; ')+'. Этот показатель не подтверждает дефицит денежных средств.';
+ break;}
+ case 2:{
+ const prom=rows.find(x=&gt;x.plannedDeferredTax), adjusted=r.adjusted&amp;&amp;!!prom, list=adjusted?m.adjusted:m.rate, leader=m.adjusted[0];
+ summary=(adjusted?'Без разового платежа: ':'По исходным данным: ')+taxLeader(list,adjusted)+(prom?(adjusted?' С учётом платежа: '+taxLeader(m.rate):' Без платежа '+money(prom.plannedDeferredTax)+': '+taxLeader(m.adjusted,true)):'')+' Нагрузка — отношение налогов к выручке.';
+ check=!leader?'Получить данные за полный квартал.':prom&amp;&amp;!adjusted?'Сравнить показатели с учётом и без учёта известного разового платежа.':'Проверить состав налоговых платежей за оба квартала'+(leader.adjustedTaxRateDelta&gt;0?' у '+names(top('adjustedTaxRateDelta',m.adjusted)):'')+'.';
+ action=!leader?'Отложить оценку динамики до получения полных данных.':'Актуализировать прогноз налоговых платежей только после проверки состава и устойчивости изменений.';
+ q=!leader?'Почему нет рейтинга?':prom&amp;&amp;!adjusted?'Как изменилась нагрузка без разового платежа?':'Какие данные нужны для оценки устойчивости нагрузки?';
+ answer=!leader?'В выборке нет компаний с полными данными за оба квартала.':prom&amp;&amp;!adjusted?taxLeader(m.adjusted,true)+' Исключён только известный платёж '+money(prom.plannedDeferredTax)+'.':'Нужны сведения о видах налогов, налоговой базе, сроках и разовых платежах за оба квартала.';
+ break;}
+ case 3:{
+ const a=sum(full,'revenueQ2'),b=sum(full,'revenueQ3'),growth=change(a,b), abs=top('revenueDifference',full.map(x=&gt;({...x,revenueDifference:x.revenueQ3-x.revenueQ2}))), rel=top('revenueChange',full);
+ summary=full.length?'Сопоставимая выручка: '+money(a)+' → '+money(b)+' ('+(growth&gt;0?'+':'')+fmt(growth)+'%).':'Сравнение полных кварталов невозможно.';
+ if(partial)summary+=' Все доступные данные: '+money(r.totals.revenueQ2)+' → '+money(r.totals.revenueQ3)+'. Итог III квартала неизвестен: нет сентября Вектор-Агро.';
+ check=(partial?'Получить недостающие данные за сентябрь. ':'')+(full.length?'Проверить факторы изменения выручки '+names(abs)+'.':'');
+ action='Актуализировать прогноз выручки после проверки полноты данных и устойчивости динамики.';
+ q='Какие компании показали наибольшее изменение выручки?';
+ answer=full.length?'Наибольшее абсолютное изменение: '+names(abs)+' — '+money(abs[0].revenueDifference)+'. Наибольшее относительное изменение: '+names(rel)+' — '+fmt(rel[0].revenueChange)+'%. Сравнение только по компаниям с полными квартальными данными.':'Нет компаний с полными квартальными данными.';
+ break;}
+ case 4:{
+ const late=rows.filter(x=&gt;x.lateTax&gt;0), leaders=top('penalties');
+ summary='Зафиксированы пени: '+money(m.penalties)+'. Факт оплаты неизвестен. '+(m.penalties&gt;0?names(leaders)+' — '+money(leaders[0].penalties)+'. ':'')+'Налоги, не уплаченные в срок: '+money(m.lateTax)+'. '+(late.some(x=&gt;x.receivablesGrowth&gt;0)?'Рост дебиторской задолженности мог повлиять на сроки платежей. ':'')+'Точные причины не установлены.';
+ limitation='Неизвестны факт оплаты пеней, текущая задолженность, даты и точные причины нарушения сроков. Расчёт разницы предполагает, что налоги за период подлежали уплате в этом периоде.';
+ check='Проверить состояние расчётов с бюджетом, даты исполнения обязательств и остатки денежных средств на даты платежей.';
+ action='При наличии непогашенных обязательств определить порядок их исполнения и скорректировать платёжный календарь.';
+ q=m.penalties&gt;0?'На какую компанию приходится больше всего пеней?':'Есть ли зафиксированные пени?';
+ answer=m.penalties&gt;0?names(leaders)+' — '+money(leaders[0].penalties)+(leaders.length===1?' ('+fmt(round(leaders[0].penalties/m.penalties*100))+'% пеней в выбранных компаниях)':'')+'. Факт оплаты и причины начисления требуют проверки.':'По доступным данным пени не зафиксированы. Это не подтверждает отсутствие нарушений в недоступных данных.';
+ break;}
+ case 5:{
+ const c=m.counterparties[0], t=c?.links.find(x=&gt;x.id==='Торг');
+ summary=c?'ООО «Меридиан» — значимый контрагент двух компаний. Вектор-Торг: '+money(t.receivables)+' ('+fmt(t.receivablesShare*100)+'% дебиторской задолженности), отсрочка увеличилась с '+t.previousTermsDays+' до '+t.termsDays+' дней. Вектор-Строй: основной заказчик, размер финансовой зависимости неизвестен.':'По доступным данным общие контрагенты выбранных компаний не выявлены.';
+ limitation=c?'Неизвестны наличие просрочки, совокупный кредитный риск и последствия прекращения сотрудничества.':'Отсутствие выявленных связей не доказывает отсутствие общих контрагентов.';
+ check=c?'Проверить платёжную дисциплину, кредитные лимиты, договорные условия и зависимость выручки Вектор-Строй от заказчика.':'Расширить выборку и проверить сведения о контрагентах.';
+ action=c?'При подтверждении повышенного кредитного риска рассмотреть ограничение новых отгрузок Вектор-Торг, предоплату или пересмотр кредитного лимита с учётом договора.':'Не принимать решение об отгрузках по неполной выборке.';
+ q=c?'Достаточно ли оснований для остановки отгрузок?':'Какие данные нужны для решения?';
+ answer=c?'Задолженность перед Вектор-Торг — '+money(t.receivables)+'. Увеличение отсрочки не доказывает просрочку или нарушение договора. Оснований для окончательного решения недостаточно.':'Включите Вектор-Торг и Вектор-Строй, затем уточните задолженность, сроки оплаты и договорные условия.';
+ break;}
+ }
+ return {summary,limitation,check,action,q,answer};
+}
+
+// Module: app
+const root=document.querySelector('#app');
+let state={screen:'start',q:1,comparable:false,ids:null,adjusted:false,query:'',error:''};
+function validReport(x){
+ if(!x||!Number.isInteger(x.q)||x.q&lt;1||x.q&gt;5)return false;
+ if(x.ids!=null&amp;&amp;(!Array.isArray(x.ids)||!x.ids.length||!x.ids.every(id=&gt;companies.some(c=&gt;c.id===id))))return false;
+ if(x.query!=null&amp;&amp;typeof x.query!=='string')return false;
+ if(x.follow!=null&amp;&amp;typeof x.follow!=='string')return false;
+ if(['comparable','adjusted'].some(k=&gt;x[k]!=null&amp;&amp;typeof x[k]!=='boolean'))return false;
+ try{analyze(x.q,x);return true}catch{return false}
+}
+let saved=[],notice='',noticeType='success',draft='',storageError='';
+try{
+ const data=JSON.parse(localStorage.getItem('vector-reports')||'[]');
+ if(!Array.isArray(data))throw Error();
+ saved=data.filter(validReport);
+ if(saved.length!==data.length)storageError='Некоторые сохранённые отчёты не удалось загрузить.';
+}catch{storageError='Не удалось загрузить сохранённые отчёты.'}
+const btn=(label,action,cls='')=&gt;'&lt;button class=&quot;'+cls+'&quot; data-action=&quot;'+action+'&quot;&gt;'+esc(label)+'&lt;/button&gt;';
+const exampleQuestions=()=&gt;'&lt;div class=&quot;examples&quot;&gt;'+questions.map((q,i)=&gt;btn(q,'q'+(i+1))).join('')+'&lt;/div&gt;';
+const noticeView=(message,type='warning',role='')=&gt;'&lt;div class=&quot;notice '+type+'&quot;'+(role?' role=&quot;'+role+'&quot;':'')+'&gt;'+esc(message)+'&lt;/div&gt;';
+const warningList=r=&gt;r.warnings.map(w=&gt;noticeView(w)).join('');
+const query=()=&gt;'&lt;form class=&quot;query&quot;&gt;&lt;input name=&quot;query&quot; aria-label=&quot;Аналитический вопрос&quot; placeholder=&quot;'+(state.screen==='analysis'?'Задайте уточняющий вопрос':'Задайте вопрос о финансах группы')+'&quot; value=&quot;'+esc(draft)+'&quot; '+(state.error?'aria-invalid=&quot;true&quot; aria-describedby=&quot;query-error&quot;':'')+' required&gt;&lt;button class=&quot;primary&quot;&gt;Отправить&lt;/button&gt;&lt;/form&gt;'+(state.error?'&lt;div id=&quot;query-error&quot; role=&quot;alert&quot; class=&quot;notice error&quot;&gt;'+esc(state.error)+'&lt;/div&gt;'+(state.error.includes('пять аналитических')?exampleQuestions():''):'');
+const metric=(label,v)=&gt;{const parts=label.match(/^(.*), (млн ₽|п\. п\.|%)$/);return '&lt;div class=&quot;metric&quot;&gt;&lt;span&gt;'+esc(parts?parts[1]:label)+'&lt;/span&gt;&lt;strong&gt;'+fmt(v)+(parts&amp;&amp;v!=='—'?' &lt;small&gt;'+esc(parts[2])+'&lt;/small&gt;':'')+'&lt;/strong&gt;&lt;/div&gt;'};
+const table=(rows,cols)=&gt;'&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;'+cols.map(c=&gt;'&lt;th scope=&quot;col&quot;&gt;'+esc(c[1])+'&lt;/th&gt;').join('')+'&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;'+rows.map(r=&gt;'&lt;tr&gt;'+cols.map(c=&gt;'&lt;td&gt;'+fmt(r[c[0]])+'&lt;/td&gt;').join('')+'&lt;/tr&gt;').join('')+'&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;';
+function chart(r){let m=r.metrics, rows=r.rows;switch(r.question){case 1:case 3:{if(r.question===3)rows=rows.filter(x=&gt;!x.partial);if(!rows.length)return '&lt;p&gt;Нет компаний с полными квартальными данными.&lt;/p&gt;';let a=r.question===1?'revenueQ3':'revenueQ2',b=r.question===1?'receiptsQ3':'revenueQ3',max=Math.max(...rows.flatMap(x=&gt;[x[a],x[b]]),1);return '&lt;h2&gt;'+(r.question===1?'Выручка и денежные поступления':'Выручка по кварталам')+'&lt;/h2&gt;&lt;p class=&quot;table-context&quot;&gt;Суммы в млн ₽&lt;/p&gt;&lt;div class=&quot;chart-legend&quot;&gt;&lt;span&gt;&lt;i&gt;&lt;/i&gt;'+(r.question===1?'Выручка':'II квартал')+'&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;secondary&quot;&gt;&lt;/i&gt;'+(r.question===1?'Денежные поступления':'III квартал')+'&lt;/span&gt;&lt;/div&gt;'+rows.map(x=&gt;'&lt;div class=&quot;barrow&quot;&gt;&lt;strong&gt;'+esc(x.name)+'&lt;/strong&gt;&lt;div class=&quot;bar&quot; style=&quot;width:'+x[a]/max*100+'%&quot;&gt;&lt;/div&gt;&lt;span class=&quot;small&quot;&gt;'+fmt(x[a])+'&lt;/span&gt;&lt;div class=&quot;bar secondary&quot; style=&quot;width:'+x[b]/max*100+'%&quot;&gt;&lt;/div&gt;&lt;span class=&quot;small&quot;&gt;'+fmt(x[b])+'&lt;/span&gt;&lt;/div&gt;').join('')}case 2:return '&lt;h2&gt;Изменение налоговой нагрузки&lt;/h2&gt;'+table(r.adjusted?m.adjusted:m.rate,[['name','Компания'],['taxRateQ2','II квартал, %'],[r.adjusted?'adjustedTaxRateQ3':'taxRateQ3',r.adjusted?'III квартал без разового платежа, %':'III квартал, %'],[r.adjusted?'adjustedTaxRateDelta':'taxRateDelta','Изменение, п. п.']]);case 4:return '&lt;h2&gt;Налоговые обязательства и пени&lt;/h2&gt;&lt;p class=&quot;table-context&quot;&gt;III квартал · Суммы в млн ₽&lt;/p&gt;'+table([...rows,{name:'Итого по имеющимся данным',taxQ3:r.totals.taxQ3,paidOnTime:r.totals.paidOnTime,lateTax:m.lateTax,penalties:m.penalties}],[['name','Компания'],['taxQ3','Налоги за период'],['paidOnTime','Уплачено в срок'],['lateTax','Налоги, не уплаченные в срок'],['penalties','Пени']])+ '&lt;p class=&quot;table-context&quot;&gt;Налоги, не уплаченные в срок, не обязательно остаются непогашенными на текущую дату. Факт оплаты пеней не подтверждён.&lt;/p&gt;'+(r.warnings.length?'&lt;p class=&quot;table-context&quot;&gt;Нулевые значения по компаниям с неполными или устаревшими данными не подтверждают отсутствие нарушений за весь квартал.&lt;/p&gt;':'');case 5:return m.counterparties.length?m.counterparties.map(c=&gt;'&lt;h2&gt;'+esc(c.name)+'&lt;/h2&gt;&lt;div class=&quot;counterparty-links&quot;&gt;'+c.links.map(l=&gt;'&lt;div class=&quot;metric counterparty-card&quot;&gt;&lt;strong&gt;Вектор-'+esc(l.id)+'&lt;/strong&gt;'+ (l.receivables===null?'Сумма неизвестна':fmt(l.receivables)+' млн ₽ · '+fmt(l.receivablesShare*100)+'% дебиторской задолженности')+'&lt;/div&gt;').join('')+'&lt;/div&gt;').join(''):'&lt;p class=&quot;muted&quot;&gt;По выбранным компаниям общие контрагенты не выявлены. Расширьте выборку для проверки.&lt;/p&gt;'}}
+function nextSteps(r){const n=narrative(r);return [n.check,n.action,n.q,n.answer]}
+function recommendation(r){
+ const [check,action,q,answer]=nextSteps(r);
+ const extra=r.question===5&amp;&amp;r.metrics.counterparties.length;
+ const follow=state.follow===q;
+ return '&lt;section class=&quot;next-step&quot;&gt;&lt;h3&gt;Следующий шаг&lt;/h3&gt;&lt;p&gt;'+esc(check)+'&lt;/p&gt;'+contextualScope(r)+'&lt;div class=&quot;decision-option&quot;&gt;&lt;strong&gt;Возможное решение&lt;/strong&gt;&lt;p&gt;'+esc(action)+'&lt;/p&gt;&lt;/div&gt;&lt;small class=&quot;muted&quot;&gt;Уточнить вывод&lt;/small&gt;'+btn(q,'follow','follow-button')+'&lt;/section&gt;'+(follow?'&lt;div class=&quot;user-message follow-turn&quot;&gt;&lt;span class=&quot;message-label&quot;&gt;Вы&lt;/span&gt;&lt;div class=&quot;chatline&quot;&gt;'+esc(q)+'&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;message-label&quot;&gt;VECTOR&lt;/span&gt;&lt;div class=&quot;follow-answer&quot;&gt;&lt;h3&gt;Дополнительный анализ&lt;/h3&gt;&lt;p&gt;'+esc(answer)+'&lt;/p&gt;'+(extra?'&lt;h3&gt;Варианты решения&lt;/h3&gt;&lt;div class=&quot;decision-option&quot;&gt;&lt;strong&gt;Остановить отгрузки&lt;/strong&gt;&lt;p&gt;Ограничивает рост дебиторской задолженности, но создаёт риск потери продаж и нарушения договора.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;decision-option&quot;&gt;&lt;strong&gt;Перейти на предоплату&lt;/strong&gt;&lt;p&gt;Снижает риск новой задолженности при согласии контрагента.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;decision-option&quot;&gt;&lt;strong&gt;Пересмотреть кредитный лимит&lt;/strong&gt;&lt;p&gt;Ограничивает рост задолженности, но не погашает существующую задолженность.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;decision-option&quot;&gt;&lt;strong&gt;Сохранить действующие условия&lt;/strong&gt;&lt;p&gt;Сохраняет коммерческие отношения, но допускает дальнейший рост кредитного риска.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;Сначала подтвердите просрочку и договорные условия. Решение принимает финансовый директор.&lt;/p&gt;':'')+'&lt;/div&gt;':'');
+}
+function selection(ids){state.ids=ids.length===companies.length?null:ids;state.comparable=false;state.follow=null;if(!ids.includes('Пром'))state.adjusted=false}
+function companyFilter(r){
+ const active=r.rows.map(c=&gt;c.id);
+ return '&lt;details class=&quot;company-filter&quot;&gt;&lt;summary&gt;'+esc(active.length===companies.length?'Все компании':active.length===1?r.rows[0].name:'Компании: '+active.length+' из '+companies.length)+'&lt;/summary&gt;&lt;div class=&quot;company-options&quot;&gt;'+btn('Все компании','companies-all')+companies.map(c=&gt;'&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-company=&quot;'+esc(c.id)+'&quot; '+(active.includes(c.id)?'checked ':'')+(active.length===1&amp;&amp;active.includes(c.id)?'disabled ':'')+'&gt;'+esc(c.name)+(c.partial?' &lt;small&gt;Неполные данные&lt;/small&gt;':c.staleDays?' &lt;small&gt;Обновлено 12 дней назад&lt;/small&gt;':'')+'&lt;/label&gt;').join('')+'&lt;/div&gt;&lt;/details&gt;';
+}
+function contextualScope(r){
+ if(r.question!==1||r.rows.length&lt;3)return '';
+ const leaders=[...r.rows].sort((a,b)=&gt;b.cashGap-a.cashGap).slice(0,2);
+ const total=r.metrics.cashGap,share=total&gt;0?round(leaders.reduce((a,c)=&gt;a+c.cashGap,0)/total*100):0;
+ return share&gt;50?'&lt;p&gt;'+esc(leaders.map(c=&gt;c.name).join(' и ')+' формируют '+fmt(share)+'% разрыва между выручкой и поступлениями в текущей выборке.')+'&lt;/p&gt;'+btn('Анализировать '+leaders.map(c=&gt;c.name).join(' и '),'focus-gap','follow-button'):'';
+}
+function evidence(r){
+ const m=r.metrics, rows=r.rows;
+ switch(r.question){
+ case 1:return table(rows,[['name','Компания'],['cashGap','Выручка минус поступления, млн ₽'],['receivablesGrowth','Изменение дебиторской задолженности, млн ₽'],['lateTax','Налоги не уплачены в срок, млн ₽']]);
+ case 2:return '&lt;p&gt;Из суммы налогов III квартала исключается только известный разовый платёж.&lt;/p&gt;'+table(rows.filter(x=&gt;!x.partial),[['name','Компания'],['plannedDeferredTax','Разовый платёж, млн ₽'],['taxRateQ2','II квартал, %'],['taxRateQ3','III квартал, %'],['taxRateDelta','Изменение, п. п.'],['adjustedTaxRateQ3','Без разового платежа, %'],['adjustedTaxRateDelta','Изменение без платежа, п. п.']]);
+ case 3:return '&lt;p&gt;Сравнение по компаниям с полными квартальными данными.&lt;/p&gt;'+table(rows.filter(x=&gt;!x.partial),[['name','Компания'],['revenueQ2','II квартал, млн ₽'],['revenueQ3','III квартал, млн ₽'],['revenueChange','Изменение, %']]);
+ case 4:return chart(r);
+ case 5:return m.counterparties.length?table(m.counterparties.flatMap(c=&gt;c.links.map(l=&gt;({name:c.name,company:'Вектор-'+l.id,share:l.receivablesShare===null?'Неизвестно':fmt(l.receivablesShare*100)+'%',debt:l.receivables??'Неизвестно',terms:l.termsDays?l.previousTermsDays+' → '+l.termsDays:'Неизвестно',relationship:l.relationship??'Дебитор'}))),[['name','Контрагент'],['company','Компания'],['share','Доля задолженности'],['debt','Задолженность, млн ₽'],['terms','Отсрочка, дней'],['relationship','Характер связи']]):'&lt;p&gt;Общие контрагенты по доступным данным не выявлены.&lt;/p&gt;';
+ }
+}
+// Presentation-only Russian typography; keep query matching and stored data unchanged.
+function bindPrepositions(text){
+ return text.replace(/(^|[^\p{L}\p{N}-])(в|во|на|над|под|подо|по|о|об|обо|от|ото|до|за|из|изо|из-за|из-под|к|ко|с|со|у|без|безо|для|при|про|через|между|перед|передо|после|около|вокруг|вдоль|вместо|вне|внутри|среди|ради|кроме|против|согласно|благодаря|вопреки|несмотря на|в течение|в связи с)(?=[ \t]+\S)[ \t]+/giu,'$1$2\u00a0');
+}
+function applyRussianTypography(){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;while((node=walker.nextNode())){if(!node.parentElement.closest('script,style,textarea,svg'))node.nodeValue=bindPrepositions(node.nodeValue);}
+ for(const el of root.querySelectorAll('[placeholder],[title],[aria-label]'))for(const attr of ['placeholder','title','aria-label'])if(el.hasAttribute(attr))el.setAttribute(attr,bindPrepositions(el.getAttribute(attr)));
+}
+const standardReports=[
+ {title:'Выручка и поступления',columns:[['revenueQ2','Выручка II кв.'],['revenueQ3','Выручка III кв.'],['receiptsQ3','Поступления III кв.']],q:3},
+ {title:'Дебиторская задолженность',columns:[['receivablesQ2','На конец II кв.'],['receivablesQ3','На конец III кв.']],q:1},
+ {title:'Налоговые обязательства и пени',columns:[['taxQ2','Налоги II кв.'],['taxQ3','Налоги III кв.'],['paidOnTime','Уплачено в срок'],['penalties','Пени']],q:4}
+];
+function standardReportList(){
+ const r=analyze(1);
+ return '&lt;h2&gt;Типовые отчёты&lt;/h2&gt;&lt;p class=&quot;table-context&quot;&gt;Стандартные представления доступных данных · II и III кварталы · млн ₽&lt;/p&gt;'+standardReports.map((item,i)=&gt;'&lt;details class=&quot;panel standard-report&quot;&gt;&lt;summary&gt;'+esc(item.title)+'&lt;/summary&gt;&lt;p class=&quot;table-context&quot;&gt;Все компании · '+esc(r.warnings.join(' '))+' Итоги по доступным данным.&lt;/p&gt;'+table([...r.rows,{name:'Итого по доступным данным',...r.totals}],[['name','Компания'],...item.columns])+btn('Проанализировать с ассистентом','q'+item.q)+'&lt;/details&gt;').join('');
+}
+function renderStart(){
+ return '&lt;section class=&quot;start&quot;&gt;&lt;span class=&quot;muted&quot;&gt;Финансовая аналитика / III квартал&lt;/span&gt;&lt;h1&gt;Что хотите узнать о финансах группы?&lt;/h1&gt;'+query()+'&lt;h2&gt;Примеры вопросов&lt;/h2&gt;'+exampleQuestions()+'&lt;/section&gt;';
+}
+function renderAssistant(r){
+ return '&lt;section class=&quot;assistant-column&quot; aria-label=&quot;Чат с аналитическим ассистентом&quot;&gt;&lt;div class=&quot;panel assistant-panel&quot;&gt;&lt;header class=&quot;assistant-header&quot;&gt;&lt;span class=&quot;assistant-avatar&quot;&gt;&lt;svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;div&gt;&lt;strong&gt;VECTOR · Ассистент&lt;/strong&gt;&lt;small&gt;Финансовая аналитика&lt;/small&gt;&lt;/div&gt;&lt;/header&gt;&lt;div class=&quot;assistant-thread&quot;&gt;&lt;div class=&quot;user-message&quot;&gt;&lt;span class=&quot;message-label&quot;&gt;Вы&lt;/span&gt;&lt;div class=&quot;chatline&quot;&gt;'+esc(state.query||questions[state.q-1])+'&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;message-label&quot;&gt;VECTOR&lt;/span&gt;&lt;div class=&quot;assistant-message&quot;&gt;&lt;div class=&quot;assistant-conclusion&quot;&gt;&lt;strong&gt;Вывод&lt;/strong&gt;&lt;p&gt;'+esc(summary(r))+'&lt;/p&gt;&lt;/div&gt;'+(state.q===2&amp;&amp;r.rows.some(x=&gt;x.plannedDeferredTax)?'&lt;div class=&quot;notice info&quot;&gt;&lt;strong&gt;Разовый налоговый платёж&lt;/strong&gt;'+esc(r.rows.filter(x=&gt;x.plannedDeferredTax).map(x=&gt;x.name+': погашение налоговой отсрочки на '+fmt(x.plannedDeferredTax)+' млн ₽').join('; '))+'. Этот платёж влияет на сравнение налоговой нагрузки.&lt;/div&gt;':'')+(r.warnings.length?'&lt;details class=&quot;notice warning assistant-warning&quot;&gt;&lt;summary&gt;Ограничения данных · '+r.warnings.length+' — '+esc(r.rows.some(c=&gt;c.partial)?'Агро: неполный квартал. ':'')+esc(r.rows.filter(c=&gt;c.staleDays).map(c=&gt;c.name+': данные '+c.staleDays+' дн. давности.').join(' '))+'&lt;/summary&gt;&lt;ul&gt;'+r.warnings.map(w=&gt;'&lt;li&gt;'+esc(w)+'&lt;/li&gt;').join('')+'&lt;/ul&gt;&lt;p&gt;'+esc(narrative(r).limitation)+'&lt;/p&gt;'+([1,3].includes(state.q)&amp;&amp;r.rows.some(c=&gt;c.partial)&amp;&amp;r.rows.length&gt;1?'&lt;p&gt;Для анализа только компаний с полными данными исключите Вектор-Агро.&lt;/p&gt;'+btn('Сравнить без Вектор-Агро','exclude-partial'):'')+'&lt;/details&gt;':'')+recommendation(r)+btn('Данные и расчёты','evidence','assistant-evidence')+(r.warnings.length?'':'&lt;details class=&quot;assistant-limitations&quot;&gt;&lt;summary&gt;Что нельзя определить по этим данным&lt;/summary&gt;&lt;p&gt;'+esc(narrative(r).limitation)+'&lt;/p&gt;&lt;/details&gt;')+'&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;assistant-composer&quot;&gt;'+query()+'&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;';
+}
+function renderDashboard(r){
+ return '&lt;section class=&quot;panel analytics-column&quot;&gt;&lt;div class=&quot;analysis-toolbar&quot;&gt;&lt;div class=&quot;analysis-filters&quot;&gt;'+companyFilter(r)+(state.q===2&amp;&amp;r.rows.some(x=&gt;x.plannedDeferredTax)?btn(state.adjusted?'Учитывать разовый платёж':'Исключить разовый платёж','adjust'):'')+'&lt;/div&gt;&lt;div class=&quot;analysis-actions&quot;&gt;'+btn('Данные и расчёты','evidence')+btn('Сохранить отчёт','save','primary')+'&lt;/div&gt;&lt;/div&gt;&lt;h2 class=&quot;kpi-heading&quot;&gt;'+['Ликвидность','Налоговая нагрузка','Выручка','Налоговая дисциплина','Общие контрагенты'][state.q-1]+'&lt;/h2&gt;&lt;p class=&quot;kpi-context&quot;&gt;'+(state.q===2||state.q===3?'II и III кварталы':'III квартал')+' · '+(r.rows.length===companies.length?'Все компании':r.rows.length===1?r.rows[0].name:r.rows.length+' из '+companies.length+' компаний')+'&lt;/p&gt;&lt;div class=&quot;metrics&quot;&gt;'+(state.q===1?metric('Налоги не уплачены в срок, млн ₽',r.metrics.lateTax)+metric('Выручка − поступления, млн ₽',r.metrics.cashGap)+metric('Изменение дебиторской задолженности, млн ₽',r.metrics.receivablesGrowth):state.q===2?metric(state.adjusted?'Наибольшее изменение нагрузки без разового платежа, п. п.':'Наибольшее изменение налоговой нагрузки, п. п.',(state.adjusted?r.metrics.adjusted[0]?.adjustedTaxRateDelta:r.metrics.rate[0]?.taxRateDelta)??'—'):state.q===3?metric('Изменение выручки сопоставимых компаний, %',r.metrics.growth??'—')+metric('Выручка II квартала (полные данные), млн ₽',r.metrics.comparableQ2??'—')+metric('Выручка III квартала (полные данные), млн ₽',r.metrics.comparableQ3??'—'):state.q===4?metric('Зафиксированные пени, млн ₽',r.metrics.penalties)+metric('Налоги не уплачены в срок, млн ₽',r.metrics.lateTax):metric('Выявленные общие контрагенты',r.metrics.counterparties.length))+'&lt;/div&gt;'+chart(r)+(r.warnings.length?'&lt;details class=&quot;data-quality&quot;&gt;&lt;summary&gt;&lt;span aria-hidden=&quot;true&quot;&gt;⚠&lt;/span&gt; Ограничения данных · '+r.warnings.length+' '+(r.warnings.length===1?'предупреждение':'предупреждения')+'&lt;/summary&gt;&lt;p&gt;Показатели рассчитаны по доступным данным. Неполные периоды ограничивают сопоставимость, а устаревшие сведения могут не отражать последние изменения.&lt;/p&gt;'+warningList(r)+'&lt;/details&gt;':'')+'&lt;/section&gt;';
+}
+function renderAnalysis(r){
+ return '&lt;h1&gt;Анализ&lt;/h1&gt;&lt;div class=&quot;layout&quot;&gt;'+renderAssistant(r)+renderDashboard(r)+'&lt;/div&gt;';
+}
+function renderEvidence(r){
+ return '&lt;header class=&quot;page-heading&quot;&gt;&lt;h1&gt;Данные и расчёты&lt;/h1&gt;'+btn('← К анализу','analysis')+'&lt;/header&gt;&lt;section class=&quot;panel&quot;&gt;&lt;h2&gt;Как рассчитаны показатели&lt;/h2&gt;&lt;p&gt;'+esc(r.formula)+'&lt;/p&gt;&lt;p&gt;'+esc(narrative(r).limitation)+'&lt;/p&gt;'+warningList(r)+'&lt;h2&gt;Расчёты по вопросу&lt;/h2&gt;'+evidence(r)+'&lt;h2&gt;Исходные данные · млн ₽&lt;/h2&gt;'+table(r.rows,[['name','Компания'],['revenueQ2','Выручка II квартала'],['revenueQ3','Выручка III квартала'],['receiptsQ3','Поступления'],['receivablesQ2','Дебиторская задолженность на конец II квартала'],['receivablesQ3','Дебиторская задолженность на конец III квартала'],['taxQ2','Налоги II'],['taxQ3','Налоги III'],['paidOnTime','Налоги, уплаченные в срок'],['penalties','Пени']])+'&lt;/section&gt;';
+}
+function renderReports(){
+ return '&lt;h1&gt;Отчёты&lt;/h1&gt;&lt;h2&gt;Сохранённые отчёты&lt;/h2&gt;'+(saved.length?saved.map((s,i)=&gt;'&lt;div class=&quot;panel report&quot;&gt;'+'&lt;div&gt;&lt;strong&gt;'+esc(['Анализ ликвидности','Налоговая нагрузка','Динамика выручки','Налоговая дисциплина','Общие контрагенты'][s.q-1])+'&lt;/strong&gt;&lt;p class=&quot;table-context&quot;&gt;'+esc((s.q===2||s.q===3?'II и III кварталы':'III квартал')+' · '+analyze(s.q,s).rows.map(c=&gt;c.name).join(', ')+(s.adjusted&amp;&amp;s.q===2?' · Без разового платежа':''))+'&lt;/p&gt;&lt;/div&gt;'+btn('Открыть','saved'+i)+'&lt;/div&gt;').join(''):'&lt;div class=&quot;panel&quot;&gt;&lt;p&gt;Здесь будут сохранённые результаты анализа. Задайте вопрос и сохраните отчёт.&lt;/p&gt;'+btn('Новый запрос','start')+'&lt;/div&gt;')+standardReportList();
+}
+function renderShell(content){
+ return '&lt;aside&gt;&lt;div class=&quot;logo&quot;&gt;vector.&lt;/div&gt;'+btn('+ Новый запрос','start')+('&lt;button data-action=&quot;reports&quot;'+(state.screen==='reports'?' aria-current=&quot;page&quot;':'')+'&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;rect x=&quot;7&quot; y=&quot;5&quot; width=&quot;13&quot; height=&quot;16&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M16 5V3H4v15M10 10h7M10 14h7&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Отчёты&lt;/span&gt;&lt;svg class=&quot;nav-chevron&quot; aria-hidden=&quot;true&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;&gt;&lt;path d=&quot;m9 6 6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;')+'&lt;/aside&gt;&lt;main&gt;'+(notice?noticeView(notice,noticeType,'status'):'')+(storageError&amp;&amp;(state.screen==='reports'||state.screen==='analysis'&amp;&amp;storageError.includes('сохранить'))?noticeView(storageError,'error','alert'):'')+content+'&lt;/main&gt;';
+}
+function render(){
+ let r;
+ try{r=analyze(state.q,state)}catch{
+  root.innerHTML='&lt;main&gt;&lt;div class=&quot;notice error&quot; role=&quot;alert&quot;&gt;Не удалось рассчитать показатели. Начните новый анализ.&lt;/div&gt;'+btn('Новый запрос','start')+'&lt;/main&gt;';
+  applyRussianTypography();
+  return;
+ }
+ const views={start:renderStart,analysis:renderAnalysis,evidence:renderEvidence,reports:renderReports};
+ root.innerHTML=renderShell(views[state.screen]?.(r)??'');
+ applyRussianTypography();
+}
+function openQ(q){draft='';state={screen:'analysis',q,comparable:false,ids:null,adjusted:false,query:'',error:''}}
+document.addEventListener('click',e=&gt;{
+ const filter=root.querySelector('.company-filter[open]');
+ if(filter&amp;&amp;!filter.contains(e.target))filter.open=false;
+},true);
+root.addEventListener('keydown',e=&gt;{
+ if(e.key!=='Escape')return;
+ const filter=root.querySelector('.company-filter[open]');
+ if(filter){filter.open=false;filter.querySelector('summary')?.focus();e.preventDefault()}
+});
+root.addEventListener('click',e=&gt;{let a=e.target.closest('[data-action]')?.dataset.action;if(!a)return;state.error='';notice='';draft=root.querySelector('input[name=query]')?.value??draft;if(/^q[1-5]$/.test(a))openQ(+a[1]);else if(/^saved[0-9]+$/.test(a)&amp;&amp;saved[+a.slice(5)])state={...saved[+a.slice(5)],screen:'analysis',error:''};else if(a==='follow'){state.follow=nextSteps(analyze(state.q,state))[2];draft=''}else if(a==='companies-all'){selection(companies.map(c=&gt;c.id))}else if(a==='exclude-partial'){selection(analyze(state.q,state).rows.filter(c=&gt;!c.partial).map(c=&gt;c.id))}else if(a==='focus-gap'){selection([...analyze(state.q,state).rows].sort((a,b)=&gt;b.cashGap-a.cashGap).slice(0,2).map(c=&gt;c.id))}else if(a==='comparable'){state.comparable=!state.comparable}else if(a==='scope'){state.ids=state.ids?null:['Торг']}else if(a==='adjust'){state.adjusted=!state.adjusted;state.follow=null}else if(a==='save'){const snapshot={...state,error:''};const key=x=&gt;JSON.stringify([x.q,!!x.comparable,x.ids?[...new Set(x.ids)].sort():null,!!x.adjusted,x.follow??null]);if(saved.some(x=&gt;key(x)===key(snapshot))){noticeType='info';notice='Отчёт с такими параметрами уже сохранён';state.screen='reports'}else{try{localStorage.setItem('vector-reports',JSON.stringify([...saved,snapshot]));saved.push(snapshot);storageError='';noticeType='success';notice='Отчёт сохранён. Результат доступен в разделе «Отчёты».';state.screen='reports'}catch{storageError='Не удалось сохранить отчёт. Попробуйте ещё раз.'}}}else if(a==='start'){openQ(1);state.screen='start'}else if(['analysis','evidence','reports'].includes(a))state.screen=a;else return;render();if(a==='follow'){const answer=root.querySelector('.follow-answer');if(answer){answer.tabIndex=-1;answer.focus({preventScroll:true});answer.scrollIntoView({block:'nearest'})}}else if(/^q[1-5]$|^saved[0-9]+$|^(start|analysis|evidence|reports|save)$/.test(a)){const heading=root.querySelector('main h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}});
+root.addEventListener('change',e=&gt;{const id=e.target.dataset.company;if(!id)return;const ids=analyze(state.q,state).rows.map(c=&gt;c.id);const next=e.target.checked?[...new Set([...ids,id])]:ids.filter(x=&gt;x!==id);if(!next.length){e.target.checked=true;return}selection(next);render();const filter=root.querySelector('.company-filter');if(filter){filter.open=true;const control=[...filter.querySelectorAll('input[data-company]')].find(x=&gt;x.dataset.company===id);if(control&amp;&amp;!control.disabled)control.focus();else filter.querySelector('summary')?.focus()}});
+root.addEventListener('submit',e=&gt;{e.preventDefault();let s=new FormData(e.target).get('query').trim(),t=normalizeQuestion(s);state.error='';notice='';draft=s;if(!s){state.error='Введите вопрос для анализа.';render();return}if(state.screen==='analysis'&amp;&amp;t===normalizeQuestion(nextSteps(analyze(state.q,state))[2])){state.follow=nextSteps(analyze(state.q,state))[2]}else{const q=matchQuestion(s);if(q){openQ(q);state.query=s}else state.error='В демоверсии доступны пять аналитических сценариев. Выберите пример вопроса ниже.'}if(!state.error)draft='';render();if(state.error)root.querySelector('input[name=query]')?.focus()});render();
+&lt;/script&gt;&lt;/html&gt;"></iframe><article id="spec" hidden><h2>VECTOR — функциональная спецификация</h2><p><strong>Область:</strong> шесть компаний, II–III кварталы, пять аналитических сценариев. Демоверсия использует фиксированные данные и ограниченное распознавание запросов; серверная архитектура не регламентируется.</p><h3>1. Экраны и переходы</h3><p>Новый запрос → Анализ (ввод или выбор примера). Анализ: ответ, KPI, визуализация, фильтры, уточнение. «Данные и расчёты» открывает формулы и исходные строки; возврат сохраняет контекст. «Сохранить отчёт» → Отчёты; открытие сохранённого результата восстанавливает параметры. Типовые отчёты доступны отдельно.</p><h3>2. Аналитические правила и контрольные результаты</h3><p>Все суммы в млн ₽. Контрольные значения — для всех шести компаний, если не указано иное.</p><table><thead><tr><th scope="col">Сценарий</th><th scope="col">Расчёт и представление</th><th scope="col">Эталон</th></tr></thead><tbody><tr><td>Ликвидность</td><td>Выручка − поступления; дебиторская задолженность на конец III − конец II квартала; налоги − уплачено в срок. Парные столбцы по компаниям.</td><td>339; +339; 49</td></tr><tr><td>Налоговая нагрузка</td><td>Налоги / выручка × 100%; разность ставок III и II кварталов, рейтинг по убыванию. Таблица.</td><td>Пром +4,49 п. п.; без платежа 38 — Сервис +0,82 п. п.</td></tr><tr><td>Выручка</td><td>(Сумма III / сумма II − 1) × 100% по одинаковому составу компаний с полными данными. Парные столбцы.</td><td>2 135 → 2 423; +13,49%</td></tr><tr><td>Пени</td><td>Два показателя: сумма зафиксированных пеней; сумма налогов, не уплаченных в срок. Таблица по компаниям.</td><td>2,7; 49</td></tr><tr><td>Контрагенты</td><td>Известные связи с ≥2 выбранными компаниями; задолженность × доля контрагента. Карточки связей.</td><td>Меридиан: Торг и Строй; Торг 214,5</td></tr></tbody></table><h3>3. Проверки данных</h3><p>Агро: нет сентября — исключить из сопоставимой динамики выручки и рейтинга нагрузки; прочие итоги маркировать как доступные, не полные. Логистик: данные давностью 12 дней — предупредить, не исключать автоматически. Неизвестные значения не заменять нулями. Разрыв выручки и поступлений не доказывает дефицит средств; факт оплаты пеней и причинность не подтверждены. Рекомендации условны.</p><h3>4. Действия и состояния</h3><ul><li>Запрос: определить единственный поддерживаемый сценарий; пустой или неподдерживаемый запрос не запускает расчёт, показать подсказку.</li><li>Фильтр: минимум одна компания; при изменении выборки или режима разового платежа синхронно обновить вывод, KPI, визуализацию, детализацию и рекомендации, сбросить уточнение.</li><li>Уточнение: сохранить текущую выборку, показать дополнительный ответ. При отсутствии сопоставимых данных или известных общих связей — соответствующее сообщение вместо результата.</li><li>Сохранение: зафиксировать сценарий, выборку, режим расчёта и уточнение; показать подтверждение, открыть список отчётов. Дубликат — сообщение без новой записи. Пустой список — приглашение начать анализ; ошибка хранения или расчёта — сообщение без ложного подтверждения.</li></ul><h3>5. Приёмка</h3><p>При ширине 1440 px все пять сценариев дают эталонные значения; выводы согласованы с KPI и детализацией. Фильтры и уточнения работают, возврат из детализации сохраняет контекст, отчёт повторно открывается с прежними параметрами. Ограничения видимы, неподдерживаемые запросы не создают вымышленных результатов. Демоверсия работает без сети.</p></article><article id="decisions" hidden><h2>Ответ финансовому директору</h2><p>Согласна: ассистент должен помогать принимать решения, а не только объяснять показатели.</p><p>Поэтому я предусмотрела следующий шаг и возможное управленческое действие непосредственно в результатах анализа.</p><p>Ограничение отгрузок «Меридиану» следует рассматривать после проверки платёжной дисциплины и договорных условий.</p><p>Система раскрывает основания и риски рекомендации, оставляя окончательное решение за финансовым директором.</p><h2>Отклонённые альтернативы</h2><ul><li>Статический дашборд вместо диалогового анализа — требует самостоятельной интерпретации показателей и поиска причин.</li><li>Безусловные управленческие рекомендации — создают риск ошибочных решений при неполных данных и неподтверждённой причинности.</li><li>Все исходные данные и расчёты на основном экране — конкурируют с ключевым выводом; детализация доступна по запросу.</li></ul><h2>Трудозатраты</h2><p>Затраченное время: около 8 часов, включая проектирование, реализацию и тестирование прототипа.</p></article><script>document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;for(const x of document.querySelectorAll("[data-view]")){const active=x===b;x.setAttribute("aria-pressed",String(active));document.getElementById(x.dataset.view).hidden=!active;}});</script></body></html>

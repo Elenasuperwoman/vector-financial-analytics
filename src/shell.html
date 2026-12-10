@@ -1,0 +1,111 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>VECTOR — Conversational BI</title><style>:root{--color-chart-secondary:#b7c2d8;--color-primary:#1245f5;--color-primary-hover:#1036cf;--color-primary-active:#0b299f;--color-accent:#d5ff45;--color-conclusion-bg:#efffc2;--color-warning-bg:#fff2d6;--color-warning-text:#654500;--color-warning-border:#e6d3a6;--color-ink:#101010;--canvas:#f4f4f4;--surface:#fff;--ink:var(--color-ink);--accent:var(--color-primary);--soft:var(--color-accent);--line:#e7e7e7;--muted:#626262}
+body{color:var(--ink)}
+button{cursor:pointer;border:1px solid #dedede;background:white;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+aside button{text-align:left}
+.muted,footer{color:var(--muted)}
+.panel{background:white}
+.examples button{text-align:left}
+table{border-collapse:collapse}
+td,th{text-align:right;border-bottom:1px solid #eee}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted)}
+.error{color:#a12727}
+.start .examples button:after{content:'↗';color:var(--accent)}
+.start .examples button:hover{border-color:var(--accent)}
+.barrow .small{font-variant-numeric:tabular-nums}
+body{background:var(--canvas)}
+aside{border:0;background:var(--color-ink);color:#fff}
+aside .logo{color:#fff}
+aside button{color:#fff;border:0}
+aside button:hover,aside button[aria-current=page]{background:var(--color-accent)}
+aside p{color:#bcbcbc}
+.panel{border:0;box-shadow:none}
+button{border-color:#dedede}
+button:hover{background:#e8e8e8}
+.examples button{background:#fff;border:0}
+.examples button:first-child{background:var(--color-accent)}
+.examples button:hover{background:#e4e9ff}
+.query input{border:0;background:#fff}
+.metric{background:#e9eceb;border:0}
+.metrics .metric:first-child{background:var(--color-primary);color:white}
+.bar{background:var(--color-primary)}
+.bar.secondary{background:var(--color-chart-secondary)}
+.chatline{background:#f0f0f0}
+.warning{background:var(--color-warning-bg);color:var(--color-warning-text)}
+th{background:#f4f4f4}
+td,th{border-color:#eee}
+.workspace-context{color:var(--ink)}
+.demo-label{color:#626262;background:#e8e8e8}
+aside button{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.32)}
+aside button:hover,aside button[aria-current=page]{background:var(--color-accent);color:var(--color-ink);border-color:var(--color-accent)}
+aside button[data-action="start"]{background:var(--color-accent);color:var(--color-ink);border-color:var(--color-accent)}
+aside button[data-action="start"]:hover{background:#e5ff86;border-color:#e5ff86}
+aside button[data-action="start"]:active{background:#bde62f;border-color:#bde62f}
+aside button[data-action="reports"]{background:transparent;border:1px solid transparent;color:#fff}
+aside button[data-action="reports"] .nav-chevron{margin-left:auto;opacity:.65}
+aside button[data-action="reports"]:hover{background:var(--color-accent);color:var(--color-ink);border-color:var(--color-accent)}
+aside button[data-action="reports"][aria-current="page"]{background:#303030;color:#fff;border-color:transparent}
+aside button[data-action="reports"][aria-current="page"]:hover{background:var(--color-accent);color:var(--color-ink)}
+button.primary{background:var(--color-primary);border-color:var(--color-primary);color:#fff;transition:background-color 140ms ease,border-color 140ms ease}
+button.primary:hover:not(:disabled){background:var(--color-primary-hover);border-color:var(--color-primary-hover);color:#fff}
+button.primary:active:not(:disabled){background:var(--color-primary-active);border-color:var(--color-primary-active);color:#fff}
+button.primary:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+button.primary:disabled{background:#e2e5ed;border-color:#e2e5ed;color:#626875;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){
+button.primary{transition:none}
+}.query input{border:1px solid #b0b0b0;transition:border-color 140ms ease}
+.query input:hover{border-color:#777}
+.query input:focus{border-color:var(--color-primary);outline:2px solid var(--color-primary);outline-offset:1px}
+@media(prefers-reduced-motion:reduce){
+.query input{transition:none}
+}main{margin-left:var(--content-offset)}
+.panel>h2:first-child{margin-top:0}
+
+
+
+
+.delivery-notes{background:white}
+.notice{border:1px solid transparent}
+.notice.success{background:#eaf5e9;color:#205d32;border-color:#badbc0}
+.notice.error{background:#fdebec;color:#9b211b;border-color:#efb9b6}
+.notice.info{background:#edf1ff;color:#203eaa;border-color:#c8d3ff}
+.notice.warning{background:var(--color-warning-bg);color:var(--color-warning-text);border-color:var(--color-warning-border)}
+
+.query input[aria-invalid=true]{border-color:#b42318}
+.query input[aria-invalid=true]:focus{outline-color:#b42318}
+.assistant-header{border-bottom:1px solid var(--line)}
+.assistant-avatar{background:var(--color-conclusion-bg);color:var(--color-ink)}
+.assistant-header small{color:var(--muted)}
+.assistant-thread{overscroll-behavior:contain}
+.message-label{color:var(--muted)}
+.user-message .message-label{text-align:right}
+.assistant-message{background:transparent}
+.assistant-conclusion{background:var(--color-conclusion-bg)}
+
+.assistant-composer{border-top:1px solid var(--line);background:white}
+.assistant-composer .query input{background:#f5f5f5}
+.data-quality{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+.data-quality summary{cursor:pointer}
+.assistant-message .assistant-warning{background:var(--color-warning-bg);color:var(--color-warning-text);border:1px solid var(--color-warning-border)}
+
+
+.kpi-context{color:var(--muted)}
+.metrics .metric small{white-space:nowrap}
+.next-step{border-top:1px solid #e5e5e5;margin-top:20px;padding-top:16px}
+.decision-option{background:#f3f3f3}
+.follow-button{text-align:left;color:#1645ed;margin-top:8px;white-space:normal}
+
+
+.company-filter summary{cursor:pointer;border:1px solid #ddd;background:white}
+.company-options{z-index:20;background:white;border:1px solid #ddd;box-shadow:0 8px 24px #0001}
+.company-options label{cursor:pointer}
+.company-options input{accent-color:var(--color-primary)}
+.company-options small{color:#795700}
+
+.table-context{color:var(--muted)}
+.data-quality summary{color:#795700}
+.data-quality summary span{margin-right:4px}
+.chart-legend i{background:var(--color-primary)}
+.chart-legend i.secondary{background:var(--color-chart-secondary)}
+</style><link rel="stylesheet" href="geometry.css"><link rel="stylesheet" href="typography.css"><div id="app"></div><!-- VECTOR_SCRIPT --></html>

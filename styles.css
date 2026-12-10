@@ -1,0 +1,19 @@
+/* Only the page container; the topline uses the shared case-controls.css. */
+.fns-test .fns-page-shell {
+  width: min(1880px, calc(100% - 40px));
+  margin: clamp(92px, 5.8vw, 112px) auto 0;
+}
+
+@media (max-width: 1100px) {
+  .fns-test .fns-page-shell {
+    width: calc(100% - 32px);
+    margin-top: 44px;
+  }
+}
+
+@media (max-width: 700px) {
+  .fns-test .fns-page-shell {
+    width: calc(100% - var(--mobile-gutter) - var(--mobile-gutter));
+    margin-top: var(--space-24);
+  }
+}

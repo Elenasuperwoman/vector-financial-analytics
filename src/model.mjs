@@ -1,0 +1,21 @@
+import { companies, counterparties } from './data.mjs';
+const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+const sum=(rows,key)=>round(rows.reduce((a,r)=>a+r[key],0));
+const change=(a,b)=>a===0?null:round((b-a)/a*100);
+function analyze(question,{comparable=false,ids=null,adjusted=false}={}){
+ const rows=companies.filter(r=>(!ids||ids.includes(r.id))&&(!comparable||!r.partial));
+ if(!rows.length) throw new Error('Нет данных для выбранного фильтра');
+ const warnings=rows.flatMap(r=>[...(r.partial?['Вектор-Агро: отсутствуют данные за сентябрь. Итоги III квартала неполные.']:[]),...(r.staleDays?[r.name+': данные обновлены '+r.staleDays+' дн. назад. Последние операции могут быть не учтены.']:[])]);
+ const totals=Object.fromEntries(['revenueQ2','revenueQ3','receiptsQ3','receivablesQ2','receivablesQ3','taxQ2','taxQ3','paidOnTime','penalties'].map(k=>[k,sum(rows,k)]));
+ const detail=rows.map(r=>({...r,revenueChange:change(r.revenueQ2,r.revenueQ3),cashGap:r.revenueQ3-r.receiptsQ3,receivablesGrowth:r.receivablesQ3-r.receivablesQ2,lateTax:r.taxQ3-r.paidOnTime,taxGrowth:r.taxQ3-r.taxQ2,taxGrowthPct:change(r.taxQ2,r.taxQ3),taxRateQ2:round(r.taxQ2/r.revenueQ2*100),taxRateQ3:round(r.taxQ3/r.revenueQ3*100),taxRateDelta:round((r.taxQ3/r.revenueQ3-r.taxQ2/r.revenueQ2)*100),adjustedTaxGrowth:r.taxQ3-r.plannedDeferredTax-r.taxQ2,adjustedTaxRateQ3:round((r.taxQ3-r.plannedDeferredTax)/r.revenueQ3*100),adjustedTaxRateDelta:round(((r.taxQ3-r.plannedDeferredTax)/r.revenueQ3-r.taxQ2/r.revenueQ2)*100)}));
+ const base={question,rows:detail,totals,warnings,source:'ТЗ, стр. 3',comparable,ids,adjusted:adjusted&&rows.some(x=>x.plannedDeferredTax)};
+ switch(question){
+ case 1:return {...base,metrics:{revenueGrowth:change(totals.revenueQ2,totals.revenueQ3),cashGap:totals.revenueQ3-totals.receiptsQ3,receivablesGrowth:totals.receivablesQ3-totals.receivablesQ2,lateTax:totals.taxQ3-totals.paidOnTime},formula:'Выручка − поступления; Дебиторская задолженность на конец − на начало периода; налоги − уплачено в срок',limitation:'Данные указывают на разрыв между выручкой и поступлениями, но без остатков денежных средств, расходов и сроков платежей причинность не доказана.'};
+ case 2:{const eligible=detail.filter(r=>!r.partial);return {...base,metrics:{absolute:[...eligible].sort((a,b)=>b.taxGrowth-a.taxGrowth),relative:[...eligible].sort((a,b)=>b.taxGrowthPct-a.taxGrowthPct),rate:[...eligible].sort((a,b)=>b.taxRateDelta-a.taxRateDelta),adjusted:[...eligible].sort((a,b)=>b.adjustedTaxRateDelta-a.adjustedTaxRateDelta)},formula:'Налоги / выручка × 100%; изменение в п.п.; отдельно абсолютный прирост и прирост без отсрочки',limitation:(detail.some(x=>x.partial)?'Агро не участвует в рейтинге: квартал неполный. ':'')+(detail.some(x=>x.plannedDeferredTax)?'Корректировка учитывает только известный разовый платёж. ':'')+'Причины изменения налоговой нагрузки требуют детализации налогов.'};}
+ case 3:{const full=detail.filter(x=>!x.partial),a=sum(full,'revenueQ2'),b=sum(full,'revenueQ3');return {...base,metrics:{difference:full.length?b-a:null,growth:full.length?change(a,b):null,comparableQ2:full.length?a:null,comparableQ3:full.length?b:null},formula:'(Выручка III / выручка II − 1) × 100%',limitation:detail.some(x=>x.partial)?'Итог полного квартала по выбранным компаниям неизвестен.':'Сопоставимость по полноте не подтверждает причины изменения выручки.'};}
+ case 4:return {...base,metrics:{penalties:totals.penalties,lateTax:totals.taxQ3-totals.paidOnTime},formula:'Сумма пеней; налоги − уплачено в срок',limitation:'Точная причина и расчёт пеней требуют дат и ставок; просрочка и рост дебиторской задолженности являются наблюдаемыми факторами, не доказанной причинностью.'};
+ case 5:return {...base,metrics:{counterparties:counterparties.map(c=>({...c,links:c.links.filter(l=>rows.some(r=>r.id===l.id)).map(l=>({...l,receivables:l.receivablesShare===null?null:round(rows.find(r=>r.id===l.id).receivablesQ3*l.receivablesShare)}))})).filter(c=>c.links.length>1)},formula:'Дебиторская задолженность × доля контрагента; общие контрагенты по известным связям',limitation:'Размер задолженности перед Вектор-Строй и полный список общих контрагентов неизвестны.'};
+ default:throw new Error('Неподдерживаемый вопрос');
+ }
+}
+export { round, sum, change, analyze };
